@@ -1,0 +1,92 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #1f1f1f;
+  padding-bottom: 80px;
+  counter-reset: items total;
+}
+
+ 
+body > input { position: fixed; opacity: 0; pointer-events: none; }
+#p1:checked { counter-increment: items total 30; }
+#p2:checked { counter-increment: items total 90; }
+#p3:checked { counter-increment: items total 45; }
+#p4:checked { counter-increment: items total 28; }
+#p5:checked { counter-increment: items total 20; }
+#p6:checked { counter-increment: items total 110; }
+
+.row label {
+  width: 90px; padding: 7px 0; text-align: center; font-weight: bold;
+  color: #0c831f; background: #f7fff9;
+  border: 1px solid #0c831f; border-radius: 8px; cursor: pointer;
+}
+.row label::after { content: "ADD"; }
+
+body:has(#p1:checked) label[for="p1"],
+body:has(#p2:checked) label[for="p2"],
+body:has(#p3:checked) label[for="p3"],
+body:has(#p4:checked) label[for="p4"],
+body:has(#p5:checked) label[for="p5"],
+body:has(#p6:checked) label[for="p6"] { background: #0c831f; color: white; }
+
+body:has(#p1:checked) label[for="p1"]::after,
+body:has(#p2:checked) label[for="p2"]::after,
+body:has(#p3:checked) label[for="p3"]::after,
+body:has(#p4:checked) label[for="p4"]::after,
+body:has(#p5:checked) label[for="p5"]::after,
+body:has(#p6:checked) label[for="p6"]::after { content: "REMOVE"; }
+
+.cart {
+  position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+  width: min(420px, 92%); padding: 16px; text-align: center;
+  background: #0c831f; color: white; border-radius: 12px; font-weight: bold;
+}
+.cart::after { content: counter(items) " items | Total ₹" counter(total); }
+
+ 
+header {
+  display: flex; gap: 30px; align-items: center;
+  padding: 14px 4%; border-bottom: 1px solid #eee;
+}
+.logo { font-size: 32px; font-weight: 900; color: #f8cb46; }
+.logo span { color: #0c831f; }
+main { max-width: 1100px; margin: auto; padding: 20px; }
+
+.banners { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.banners div { padding: 30px 24px; border-radius: 16px; min-height: 140px; }
+.b1 { background: #0c831f; color: white; }
+.b2 { background: #ffe9a8; }
+.b3 { background: #d6f1ff; }
+
+nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+nav label {
+  padding: 12px 22px; background: #eef8f9; cursor: pointer;
+  border: 2px solid transparent; border-radius: 30px;
+}
+nav input { position: absolute; opacity: 0; }
+nav label:has(:checked) { border-color: #0c831f; font-weight: bold; }
+nav label:has(:focus-visible) { outline: 2px solid #1f1f1f; }
+
+ 
+body:has(#dairy:checked) .card:not(.dairy),
+body:has(#fresh:checked) .card:not(.fresh),
+body:has(#snacks:checked) .card:not(.snacks) { display: none; }
+
+.products { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 16px; }
+.card { border: 1px solid #eee; border-radius: 14px; padding: 12px; box-shadow: 0 3px 10px #0000000d; }
+.card p { color: #777; font-size: 13px; margin-bottom: 12px; }
+.row { display: flex; justify-content: space-between; align-items: center; }
+footer { text-align: center; padding: 24px; background: #fff6d6; }
+
+ 
+.pic {
+  position: relative; height: 130px; margin-bottom: 8px; font-size: 70px;
+  display: flex; align-items: center; justify-content: center;
+}
+.pic::after { content: ""; position: absolute; inset: 0; background: center / cover; }
+.milk::after { background-image: url("images/milk.jpg"); }
+.paneer::after { background-image: url("images/paneer.jpg"); }
+.banana::after { background-image: url("images/banana.jpg"); }
+.tomato::after { background-image: url("images/tomato.jpg"); }
+.chips::after { background-image: url("images/chips.jpg"); }
+.juice::after { background-image: url("images/juice.jpg"); }

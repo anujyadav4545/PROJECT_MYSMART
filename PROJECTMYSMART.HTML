@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Mart</title>
+  <link rel="stylesheet" href="./PROJECT.CSS">
+</head>
+<body>
+
+  <!-- hidden checkboxes: these remember what is in the cart -->
+  <input type="checkbox" id="p1">
+  <input type="checkbox" id="p2">
+  <input type="checkbox" id="p3">
+  <input type="checkbox" id="p4">
+  <input type="checkbox" id="p5">
+  <input type="checkbox" id="p6">
+
+  <header>
+    <div class="logo">myS<span>mart</span></div>
+    <div><b>Delivery in 15 minutes</b><br><small>Home - your address here</small></div>
+  </header>
+
+  <main>
+    <section class="banners">
+      <div class="b1"><h2>Daily needs, delivered fast</h2></div>
+      <div class="b2"><h3>Fresh fruits</h3></div>
+      <div class="b3"><h3>Snack time</h3></div>
+    </section>
+
+    <nav>
+      <label><input type="radio" name="cat" id="all" checked>🛍️ All</label>
+      <label><input type="radio" name="cat" id="dairy">🥛 Dairy</label>
+      <label><input type="radio" name="cat" id="fresh">🍎 Fresh</label>
+      <label><input type="radio" name="cat" id="snacks">🍟 Snacks</label>
+    </nav>
+
+    <section class="products">
+      <div class="card dairy">
+        <div class="pic milk">🥛</div>
+        <h4>Toned Milk</h4><p>500 ml</p>
+        <div class="row"><b>₹30</b><label for="p1"></label></div>
+      </div>
+      <div class="card dairy">
+        <div class="pic paneer">🧀</div>
+        <h4>Paneer</h4><p>200 g</p>
+        <div class="row"><b>₹90</b><label for="p2"></label></div>
+      </div>
+      <div class="card fresh">
+        <div class="pic banana">🍌</div>
+        <h4>Bananas</h4><p>6 pieces</p>
+        <div class="row"><b>₹45</b><label for="p3"></label></div>
+      </div>
+      <div class="card fresh">
+        <div class="pic tomato">🍅</div>
+        <h4>Tomatoes</h4><p>500 g</p>
+        <div class="row"><b>₹28</b><label for="p4"></label></div>
+      </div>
+      <div class="card snacks">
+        <div class="pic chips">🍟</div>
+        <h4>Salted Chips</h4><p>52 g</p>
+        <div class="row"><b>₹20</b><label for="p5"></label></div>
+      </div>
+      <div class="card snacks">
+        <div class="pic juice">🧃</div>
+        <h4>Mango Juice</h4><p>1 litre</p>
+        <div class="row"><b>₹110</b><label for="p6"></label></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>Made by ANUJ YADAV</footer>
+  <div class="cart">🛒 </div>
+
+</body>
+</html>
