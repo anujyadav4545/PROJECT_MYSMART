@@ -3,32 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Mart</title>
+  <title>myS Mart - Fast Grocery Delivery</title>
   <link rel="stylesheet" href="./PROJECTMYSMART.CSS">
 </head>
 <body>
 
- 
   <input type="checkbox" id="p1">
   <input type="checkbox" id="p2">
   <input type="checkbox" id="p3">
   <input type="checkbox" id="p4">
   <input type="checkbox" id="p5">
   <input type="checkbox" id="p6">
+  <input type="checkbox" id="p7">
+  <input type="checkbox" id="p8">
+  <input type="checkbox" id="cart-open">
+  <input type="checkbox" id="theme-toggle">
 
   <header>
-    <div class="logo">myS<span>mart</span></div>
-    <div><b>Delivery in 15 minutes</b><br><small>Home - your address here</small></div>
+    <div class="header-left">
+      <div class="logo">myS<span>mart</span></div>
+      <div class="delivery-info">
+        <b>Delivery in 15 minutes</b>
+        <small>Home - Ghaziabad</small>
+      </div>
+    </div>
+    <label for="theme-toggle" class="theme-btn" title="Toggle Dark Mode">🌓 Theme</label>
   </header>
 
   <main>
     <section class="banners">
-      <div class="b1"><h2>Daily needs, delivered fast</h2></div>
-      <div class="b2"><h3>Fresh fruits</h3></div>
-      <div class="b3"><h3>Snack time</h3></div>
+      <div class="b1">
+        <span class="tag">FLAT 20% OFF</span>
+        <h2>Daily needs, delivered fast</h2>
+        <p>Fresh groceries at your doorstep in 15 mins.</p>
+      </div>
+      <div class="b2">
+        <span class="tag dark">FARM FRESH</span>
+        <h3>Fresh fruits & veggies</h3>
+        <p>Handpicked every morning.</p>
+      </div>
+      <div class="b3">
+        <span class="tag dark">CRAVINGS</span>
+        <h3>Snack time</h3>
+        <p>Chips, juices & quick bites.</p>
+      </div>
     </section>
 
-    <nav>
+    <nav aria-label="Product Categories">
       <label><input type="radio" name="cat" id="all" checked>🛍️ All</label>
       <label><input type="radio" name="cat" id="dairy">🥛 Dairy</label>
       <label><input type="radio" name="cat" id="fresh">🍎 Fresh</label>
@@ -37,40 +58,98 @@
 
     <section class="products">
       <div class="card dairy">
+        <span class="badge">BESTSELLER</span>
         <div class="pic milk">🥛</div>
-        <h4>Toned Milk</h4><p>500 ml</p>
+        <h4>Toned Milk</h4>
+        <p>500 ml</p>
         <div class="row"><b>₹30</b><label for="p1"></label></div>
       </div>
+
       <div class="card dairy">
         <div class="pic paneer">🧀</div>
-        <h4>Paneer</h4><p>200 g</p>
+        <h4>Fresh Paneer</h4>
+        <p>200 g</p>
         <div class="row"><b>₹90</b><label for="p2"></label></div>
       </div>
+
       <div class="card fresh">
+        <span class="badge green">FRESH</span>
         <div class="pic banana">🍌</div>
-        <h4>Bananas</h4><p>6 pieces</p>
+        <h4>Bananas</h4>
+        <p>6 pieces</p>
         <div class="row"><b>₹45</b><label for="p3"></label></div>
       </div>
+
       <div class="card fresh">
         <div class="pic tomato">🍅</div>
-        <h4>Tomatoes</h4><p>500 g</p>
+        <h4>Tomatoes</h4>
+        <p>500 g</p>
         <div class="row"><b>₹28</b><label for="p4"></label></div>
       </div>
+
       <div class="card snacks">
+        <span class="badge orange">HOT</span>
         <div class="pic chips">🍟</div>
-        <h4>Salted Chips</h4><p>52 g</p>
+        <h4>Salted Chips</h4>
+        <p>52 g</p>
         <div class="row"><b>₹20</b><label for="p5"></label></div>
       </div>
+
       <div class="card snacks">
         <div class="pic juice">🧃</div>
-        <h4>Mango Juice</h4><p>1 litre</p>
+        <h4>Mango Juice</h4>
+        <p>1 litre</p>
         <div class="row"><b>₹110</b><label for="p6"></label></div>
+      </div>
+
+      <div class="card dairy">
+        <div class="pic curd">🥣</div>
+        <h4>Classic Curd</h4>
+        <p>400 g</p>
+        <div class="row"><b>₹35</b><label for="p7"></label></div>
+      </div>
+
+      <div class="card snacks">
+        <div class="pic cookie">🍪</div>
+        <h4>Choco Cookies</h4>
+        <p>150 g</p>
+        <div class="row"><b>₹40</b><label for="p8"></label></div>
       </div>
     </section>
   </main>
 
-  <footer>Made by ANUJ YADAV 2026B01010450 CSE-3</footer>
-  <div class="cart">🛒 </div>
+  <footer>
+    Made by <b>ANUJ YADAV</b> &bull; 2026B01010450 &bull; CSE-3
+  </footer>
+
+  <!-- Clickable Sticky Cart Bar -->
+  <label for="cart-open" class="cart" title="View Order Summary">🛒 </label>
+
+  <!-- Pure CSS Checkout Popup Modal -->
+  <div class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Your Order Summary</h3>
+        <label for="cart-open" class="close-btn">✕</label>
+      </div>
+      <div class="modal-body">
+        <div class="summary-line">
+          <span>Items in cart</span>
+          <span class="count-val"></span>
+        </div>
+        <div class="summary-line">
+          <span>Delivery Charge</span>
+          <span class="free-text">FREE</span>
+        </div>
+        <div class="summary-line total-line">
+          <span>Grand Total</span>
+          <span class="total-val"></span>
+        </div>
+        <p class="modal-note">Estimated delivery: <b>15 minutes</b> to your address.</p>
+      </div>
+      <label for="cart-open" class="checkout-btn">Done / Close</label>
+    </div>
+  </div>
 
 </body>
 </html>
